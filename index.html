@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07130e">
+<title>Festa de Natal - RAV</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+
+<script>
+/* =====================================================================
+   CONFIGURAÇÃO — cole aqui os dados do seu Supabase
+   (Supabase → Project Settings → API). Mantenha as aspas ' '.
+   Deixando vazio, o site funciona em modo demonstração (só no navegador).
+   ===================================================================== */
+window.RAV_CONFIG = {
+  SUPABASE_URL: 'https://ijaijyilctllxwrjbzvh.supabase.co',        // ex.: 'https://abcdefghijk.supabase.co'
+  SUPABASE_ANON_KEY: 'sb_publishable_YthLlWIjJ1qWmNuyK-g15g_jaWisVch'    // chave "anon public" ou "publishable"
+};
+</script>
+
+<style>
+:root{
+  --text:#f7f1e6; --muted:rgba(247,241,230,.65);
+  --glass:rgba(255,255,255,.08); --line:rgba(255,255,255,.17);
+  --gold:#f3c45c; --gold-d:#c8962e; --red:#d8243a; --red-d:#7a0a18; --green:#1f9d63;
+  --gap:clamp(10px,1.8vh,18px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:'Outfit',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);
+  background:
+    radial-gradient(1000px 700px at 0% 0%, #1d5239 0%, transparent 60%),
+    radial-gradient(900px 700px at 100% 100%, #6a1020 0%, transparent 60%),
+    linear-gradient(165deg,#06120c,#0b2017 55%,#160a0e);
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+}
+button,input{font:inherit;color:inherit}
+.blob{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;opacity:.5}
+.b1{width:40vmax;height:40vmax;background:#b80f2a;left:-14vmax;bottom:-16vmax;animation:drift 22s ease-in-out infinite alternate}
+.b2{width:34vmax;height:34vmax;background:#14804f;right:-12vmax;top:-12vmax;animation:drift 26s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(5vmax,-4vmax) scale(1.08)}}
+#snow{position:fixed;inset:0;z-index:1;pointer-events:none}
+
+.app{
+  position:relative;z-index:2;height:100vh;height:100dvh;max-width:1080px;margin:0 auto;
+  display:flex;flex-direction:column;gap:var(--gap);
+  padding:0 clamp(12px,3vw,32px) max(var(--gap),env(safe-area-inset-bottom));
+}
+
+/* pisca-pisca */
+.lights{flex:0 0 auto;position:relative;height:clamp(34px,6vh,52px);display:flex;justify-content:space-between;padding:0 2%}
+.lights::before{content:'';position:absolute;left:-5%;right:-5%;top:-30px;height:46px;border-bottom:2px solid rgba(20,40,28,.95);border-radius:0 0 50% 50%/0 0 100% 100%}
+.lights i{position:relative;top:calc(10px + var(--y,0px));width:12px;height:19px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 14px 3px var(--c);animation:blink 1.6s ease-in-out infinite;animation-delay:var(--d)}
+.lights i::before{content:'';position:absolute;top:-5px;left:3px;width:6px;height:6px;border-radius:2px;background:#2b3b30}
+@keyframes blink{50%{opacity:.35;box-shadow:0 0 4px 0 var(--c)}}
+
+/* título */
+header{flex:0 0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+h1{font-family:'Mountains of Christmas',cursive;font-weight:700;line-height:.95;
+   font-size:clamp(34px,7.4vh,76px);color:var(--gold);letter-spacing:.02em;
+   text-shadow:0 0 28px rgba(243,196,92,.45),0 3px 0 var(--red-d)}
+h1 .rav{display:inline-block;font-family:'Outfit',sans-serif;font-weight:800;font-size:.55em;letter-spacing:.12em;
+   color:#fff;background:linear-gradient(135deg,#ee4459,#a50f22);padding:.12em .5em .14em;border-radius:.4em;vertical-align:.25em;
+   box-shadow:0 8px 24px rgba(216,36,58,.45);text-shadow:none;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+header p{color:var(--muted);font-size:clamp(13px,1.9vh,16px)}
+
+/* blocos */
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,.85fr) minmax(0,1.15fr);gap:var(--gap)}
+.glass{
+  background:var(--glass);border:1px solid var(--line);border-radius:24px;
+  backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:0 14px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14);
+}
+.block{min-width:0;min-height:0;overflow:hidden;padding:clamp(14px,2.4vh,26px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(4px,1vh,10px);position:relative}
+.tag{font-size:clamp(11px,1.6vh,14px);font-weight:800;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+.big{font-weight:800;line-height:1;font-size:clamp(38px,min(11vh,14vw),110px);letter-spacing:-.02em;
+     background:linear-gradient(180deg,#fff 30%,#f3d48a);-webkit-background-clip:text;background-clip:text;color:transparent;
+     filter:drop-shadow(0 4px 18px rgba(243,196,92,.25))}
+.sub{font-size:clamp(13px,1.9vh,17px);color:var(--muted)}
+.chip{font-size:clamp(11px,1.6vh,13px);font-weight:600;padding:5px 12px;border-radius:99px;background:rgba(31,157,99,.22);border:1px solid rgba(31,157,99,.5)}
+.chip.red{background:rgba(216,36,58,.22);border-color:rgba(216,36,58,.55)}
+.deco{position:absolute;font-size:clamp(28px,6vh,54px);opacity:.18;right:4%;bottom:6%;transform:rotate(-12deg);pointer-events:none}
+.b-date{border-top:3px solid rgba(31,157,99,.7)}
+.b-prazo{border-top:3px solid rgba(216,36,58,.7)}
+
+.b-form{grid-column:1 / -1;border-top:3px solid rgba(243,196,92,.7)}
+.b-form h2{font-size:clamp(20px,3.4vh,32px);font-weight:800}
+form{width:100%;max-width:720px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.6vh,14px)}
+.field{display:flex;flex-direction:column;gap:6px;text-align:left}
+.field span{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.05em}
+.field input{width:100%;padding:clamp(12px,2vh,16px) 16px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);outline:none;font-size:17px;transition:border-color .2s,box-shadow .2s}
+.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(243,196,92,.2)}
+.field input::placeholder{color:rgba(247,241,230,.35)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.12);font-weight:700;font-size:15px;cursor:pointer;transition:transform .15s,background .2s,opacity .2s;white-space:nowrap}
+.btn:hover{background:rgba(255,255,255,.2)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.primary{background:linear-gradient(135deg,#ee4459,#a50f22);border-color:rgba(255,255,255,.2);box-shadow:0 10px 26px rgba(216,36,58,.4)}
+.btn.primary:hover{background:linear-gradient(135deg,#f45669,#b8142a)}
+.btn.lg{grid-column:1 / -1;padding:clamp(13px,2.2vh,17px);font-size:clamp(16px,2.4vh,19px)}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:11px}
+.btn.ghost{background:transparent}
+.btn.danger{color:#ffb3bd;border-color:rgba(216,36,58,.5)}
+.msg{grid-column:1 / -1;min-height:1.2em;font-size:14px;color:#ff9fac}
+.done{display:none;flex-direction:column;align-items:center;gap:clamp(6px,1.4vh,12px)}
+.done .ok{font-size:clamp(40px,8vh,70px);animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+.done h2{color:var(--gold)}
+.b-form.is-done form,.b-form.is-done .form-title{display:none}
+.b-form.is-done .done{display:flex}
+.b-form.is-closed form{opacity:.45;pointer-events:none}
+@keyframes pop{from{transform:scale(.3)}}
+
+footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+
+/* admin */
+.overlay{position:fixed;inset:0;z-index:20;display:none;padding:clamp(10px,3vh,32px) clamp(10px,3vw,32px);background:rgba(4,10,7,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.overlay.open{display:grid;place-items:center;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.panel{width:min(820px,100%);height:100%;max-height:100%;display:flex;flex-direction:column;gap:12px;padding:clamp(14px,2.4vh,24px);background:rgba(16,32,24,.75)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.panel-head h3{font-size:20px;font-weight:800}
+.count{display:inline-grid;place-items:center;min-width:34px;padding:2px 10px;border-radius:99px;background:var(--gold);color:#2a1a00;font-size:15px;margin-left:6px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.search{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);outline:none;font-size:15px}
+.search:focus{border-color:var(--gold)}
+.list{flex:1;min-height:0;overflow:auto;border-radius:14px;border:1px solid var(--line);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08)}
+th{position:sticky;top:0;background:rgba(16,32,24,.96);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+td.n{color:var(--muted);width:40px}
+td.dt{color:var(--muted);white-space:nowrap}
+.x{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:transparent;cursor:pointer}
+.x:hover{background:rgba(216,36,58,.35)}
+.empty{padding:40px 16px;text-align:center;color:var(--muted)}
+.small-modal{width:min(380px,100%);height:auto;padding:22px;display:flex;flex-direction:column;gap:14px;background:rgba(16,32,24,.85)}
+.small-modal .row{display:flex;gap:8px;justify-content:flex-end}
+
+.toasts{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;display:flex;flex-direction:column;gap:8px;width:min(92vw,460px);pointer-events:none}
+.toast{padding:11px 16px;border-radius:14px;text-align:center;font-size:14px;font-weight:600;background:rgba(16,32,24,.9);border:1px solid var(--line);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.4);animation:fade .3s}
+.toast.err{border-color:rgba(216,36,58,.7)}
+
+@media (max-width:640px){
+  .lights i:nth-child(n+11){display:none}
+  h1{font-size:min(8.6vw,7vh);white-space:nowrap}
+  header p{font-size:13px}
+  .grid{grid-template-rows:auto minmax(0,1fr)}
+  .block{padding:14px 10px;border-radius:20px}
+  .b-form{padding:14px}
+  .b-form h2{font-size:19px}
+  .field input{padding:12px 14px;font-size:16px}
+  form{grid-template-columns:1fr}
+  .b-form{justify-content:center}
+  .deco{display:none}
+  th.dt,td.dt{display:none}
+}
+@media (max-height:680px){ header p{display:none} }
+@media (max-height:640px) and (max-width:640px){ .b-form h2{display:none} .sub{font-size:12px} }
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <main class="app">
+    <div class="lights" id="lights" aria-hidden="true"></div>
+
+    <header>
+      <h1>Festa de Natal <span class="rav">RAV</span></h1>
+      <p>🎄 Venha celebrar com a gente! 🎁</p>
+    </header>
+
+    <section class="grid">
+      <div class="glass block b-date">
+        <span class="tag">📅 Data</span>
+        <div class="big">15/12</div>
+        <span class="sub">Terça-feira</span>
+        <span class="chip" id="cdEvent">—</span>
+        <span class="deco">🎄</span>
+      </div>
+
+      <div class="glass block b-prazo">
+        <span class="tag">⏳ Prazo</span>
+        <div class="big">10/12</div>
+        <span class="sub">Inscrições até dia 10/12</span>
+        <span class="chip red" id="cdPrazo">—</span>
+        <span class="deco">🔔</span>
+      </div>
+
+      <div class="glass block b-form" id="formBlock">
+        <h2 class="form-title">Faça sua inscrição</h2>
+        <form id="form" autocomplete="off" novalidate>
+          <label class="field"><span>NOME</span><input id="nome" maxlength="40" placeholder="Seu nome" required></label>
+          <label class="field"><span>ID</span><input id="pid" maxlength="30" placeholder="Seu ID" required></label>
+          <button class="btn primary lg" id="btnSend" type="submit">🎁 Confirmar inscrição</button>
+          <p class="msg" id="msg" role="alert"></p>
+        </form>
+        <div class="done">
+          <div class="ok">🎅</div>
+          <h2 id="doneTitle">Inscrição confirmada!</h2>
+          <p class="sub" id="doneText">Nos vemos dia 15/12. Feliz Natal!</p>
+          <button class="btn sm ghost" id="btnAgain" type="button">Fazer outra inscrição</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© RAV · Feliz Natal 🎄</span>
+      <button class="btn sm ghost" id="btnAdmin" type="button">⚙ Admin</button>
+    </footer>
+  </main>
+
+  <!-- login -->
+  <div class="overlay" id="loginBox">
+    <form class="glass small-modal" id="loginForm">
+      <h3>🔐 Área do organizador</h3>
+      <label class="field"><span>SENHA</span><input id="pass" type="password" inputmode="numeric" autocomplete="off" maxlength="20"></label>
+      <p class="msg" id="loginMsg"></p>
+      <div class="row"><button class="btn ghost" type="button" id="loginCancel">Cancelar</button><button class="btn primary" type="submit">Entrar</button></div>
+    </form>
+  </div>
+
+  <!-- confirmação -->
+  <div class="overlay" id="askBox">
+    <div class="glass small-modal">
+      <h3 id="askTitle">Confirmar</h3>
+      <p id="askText"></p>
+      <div class="row"><button class="btn ghost" type="button" id="askNo">Cancelar</button><button class="btn primary" type="button" id="askYes">Remover</button></div>
+    </div>
+  </div>
+
+  <!-- painel admin -->
+  <div class="overlay" id="adminBox">
+    <div class="glass panel">
+      <div class="panel-head">
+        <h3>🎫 Inscritos <span class="count" id="total">0</span></h3>
+        <div class="tools">
+          <button class="btn sm" type="button" id="btnReload">↻ Atualizar</button>
+          <button class="btn sm" type="button" id="btnCsv">⬇ Exportar planilha</button>
+          <button class="btn sm ghost" type="button" id="btnLogout">Sair</button>
+        </div>
+      </div>
+      <input class="search" id="search" placeholder="Buscar por nome ou ID…">
+      <div class="list" id="list"></div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  'use strict';
+  const CFG = window.RAV_CONFIG || {};
+  const EVENT_DAY = new Date('2026-12-15T00:00:00-03:00');
+  const DEADLINE_DAY = new Date('2026-12-10T00:00:00-03:00');
+  const DEADLINE_END = new Date('2026-12-10T23:59:59-03:00');
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const store = {
+    get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} },
+    del(k) { try { sessionStorage.removeItem(k); } catch (e) {} },
+  };
+
+  function toast(html, cls = '', ms = 3500) {
+    const t = document.createElement('div');
+    t.className = 'toast ' + cls; t.innerHTML = html;
+    $('#toasts').appendChild(t);
+    setTimeout(() => t.remove(), ms);
+  }
+  function errMsg(e) {
+    const m = (e && e.message) || String(e);
+    if (m.includes('ID_JA_INSCRITO')) return 'Esse ID já foi inscrito com outro nome.';
+    if (m.includes('PRAZO_ENCERRADO')) return 'As inscrições foram encerradas em 10/12.';
+    if (m.includes('DADOS_INVALIDOS')) return 'Preencha nome (mín. 2 letras) e ID.';
+    if (m.includes('SENHA_INVALIDA')) return 'Senha inválida.';
+    if (/fetch|network/i.test(m)) return 'Sem conexão. Tente de novo.';
+    return m;
+  }
+
+  /* ---------------- banco: Supabase ou demonstração ---------------- */
+  function supabaseApi() {
+    const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+    const rpc = async (fn, args) => { const { data, error } = await sb.rpc(fn, args); if (error) throw new Error(error.message); return data; };
+    return {
+      mode: 'online',
+      inscrever: (nome, pid) => rpc('rav_inscrever', { p_nome: nome, p_id: pid }),
+      login: pass => rpc('rav_admin_login', { pass }),
+      listar: pass => rpc('rav_admin_listar', { pass }),
+      remover: (pass, pid) => rpc('rav_admin_remover', { pass, p_id: pid }),
+    };
+  }
+  function demoApi() {
+    const KEY = 'rav.demo';
+    const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+    const write = l => { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) {} };
+    const auth = p => { if (p !== '888888') throw new Error('SENHA_INVALIDA'); };
+    return {
+      mode: 'demo',
+      async inscrever(nome, pid) {
+        nome = nome.trim().slice(0, 40); pid = pid.trim().slice(0, 30);
+        if (Date.now() > DEADLINE_END) throw new Error('PRAZO_ENCERRADO');
+        if (nome.length < 2 || !pid) throw new Error('DADOS_INVALIDOS');
+        const l = read(); const ex = l.find(x => x.pid.toLowerCase() === pid.toLowerCase());
+        if (ex) { if (ex.nome.toLowerCase() === nome.toLowerCase()) return { ...ex, ja_inscrito: true }; throw new Error('ID_JA_INSCRITO'); }
+        l.push({ pid, nome, created_at: new Date().toISOString() }); write(l);
+        return { pid, nome, ja_inscrito: false };
+      },
+      async login(p) { return p === '888888'; },
+      async listar(p) { auth(p); return read().sort((a, b) => b.created_at.localeCompare(a.created_at)); },
+      async remover(p, pid) { auth(p); write(read().filter(x => x.pid !== pid)); },
+    };
+  }
+  function loadScript(src) {
+    return new Promise(res => { const t = document.createElement('script'); t.src = src; t.onload = () => res(true); t.onerror = () => res(false); document.head.appendChild(t); });
+  }
+  async function pickApi() {
+    const url = String(CFG.SUPABASE_URL || '').trim().replace(/\/+$/, ''), key = String(CFG.SUPABASE_ANON_KEY || '').trim();
+    if (!url || !key) return [demoApi(), 'a URL e/ou a chave do Supabase estão vazias no topo do index.html.'];
+    if (!window.supabase) await loadScript('https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js');
+    if (!window.supabase) return [demoApi(), 'a biblioteca do Supabase não carregou (internet ou bloqueador de anúncios).'];
+    CFG.SUPABASE_URL = url; CFG.SUPABASE_ANON_KEY = key;
+    return [supabaseApi(), ''];
+  }
+
+  let api = null, pass = null, rows = [];
+
+  /* ---------------- contagem regressiva ---------------- */
+  function daysTo(d) { return Math.ceil((d - Date.now()) / 864e5); }
+  function updateCountdown() {
+    const e = daysTo(EVENT_DAY), p = daysTo(DEADLINE_DAY);
+    $('#cdEvent').textContent = e > 1 ? `Faltam ${e} dias` : e === 1 ? 'É amanhã!' : e === 0 ? 'É hoje! 🎉' : 'Já aconteceu 🎄';
+    const closed = Date.now() > DEADLINE_END;
+    $('#cdPrazo').textContent = closed ? 'Inscrições encerradas' : p > 1 ? `Faltam ${p} dias` : p === 1 ? 'Último dia é amanhã!' : 'Último dia: hoje!';
+    $('#formBlock').classList.toggle('is-closed', closed);
+    if (closed) { $('#msg').textContent = 'As inscrições foram encerradas em 10/12.'; $('#btnSend').disabled = true; }
+  }
+
+  /* ---------------- inscrição ---------------- */
+  $('#form').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!api) return;
+    const nome = $('#nome').value.trim(), pid = $('#pid').value.trim(), msg = $('#msg');
+    msg.textContent = '';
+    if (nome.length < 2) { msg.textContent = 'Digite seu nome.'; $('#nome').focus(); return; }
+    if (!pid) { msg.textContent = 'Digite seu ID.'; $('#pid').focus(); return; }
+    const b = $('#btnSend'); b.disabled = true; b.textContent = '⏳ Enviando…';
+    try {
+      const r = await api.inscrever(nome, pid);
+      $('#doneTitle').textContent = r.ja_inscrito ? `${r.nome}, você já está inscrito!` : `Inscrição confirmada, ${r.nome}!`;
+      $('#doneText').innerHTML = `ID <b>${esc(r.pid)}</b> · Nos vemos dia <b>15/12</b>. Feliz Natal! 🎄`;
+      $('#formBlock').classList.add('is-done');
+      $('#form').reset();
+    } catch (ex) { msg.textContent = errMsg(ex); }
+    finally { b.disabled = false; b.textContent = '🎁 Confirmar inscrição'; updateCountdown(); }
+  });
+  $('#btnAgain').onclick = () => { $('#formBlock').classList.remove('is-done'); $('#nome').focus(); };
+
+  /* ---------------- admin ---------------- */
+  const open = id => $(id).classList.add('open');
+  const close = id => $(id).classList.remove('open');
+
+  $('#btnAdmin').onclick = () => {
+    if (!api) return;
+    if (pass) { open('#adminBox'); loadList(); return; }
+    $('#pass').value = ''; $('#loginMsg').textContent = ''; open('#loginBox');
+    setTimeout(() => $('#pass').focus(), 50);
+  };
+  $('#loginCancel').onclick = () => close('#loginBox');
+  $('#loginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const p = $('#pass').value;
+    try {
+      if (!(await api.login(p))) { $('#loginMsg').textContent = 'Senha incorreta.'; $('#pass').select(); return; }
+      pass = p; store.set('rav.pass', p);
+      close('#loginBox'); open('#adminBox'); loadList();
+    } catch (ex) { $('#loginMsg').textContent = errMsg(ex); }
+  });
+  $('#btnLogout').onclick = () => { pass = null; store.del('rav.pass'); close('#adminBox'); };
+  $('#btnReload').onclick = () => loadList(true);
+  $('#search').addEventListener('input', renderList);
+
+  async function loadList(manual) {
+    try { rows = (await api.listar(pass)) || []; renderList(); if (manual) toast('Lista atualizada ✔'); }
+    catch (ex) { toast(esc(errMsg(ex)), 'err'); }
+  }
+  function fmt(d) {
+    try { return new Date(d).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; }
+  }
+  function renderList() {
+    $('#total').textContent = rows.length;
+    const q = $('#search').value.trim().toLowerCase();
+    const list = rows.filter(r => !q || r.nome.toLowerCase().includes(q) || String(r.pid).toLowerCase().includes(q));
+    $('#list').innerHTML = list.length
+      ? `<table><thead><tr><th>#</th><th>Nome</th><th>ID</th><th class="dt">Inscrito em</th><th></th></tr></thead><tbody>${
+          list.map(r => `<tr><td class="n">${rows.length - rows.indexOf(r)}</td><td>${esc(r.nome)}</td><td>${esc(r.pid)}</td><td class="dt">${fmt(r.created_at)}</td>
+          <td><button class="x" type="button" data-pid="${esc(r.pid)}" title="Remover">✕</button></td></tr>`).join('')
+        }</tbody></table>`
+      : `<div class="empty">${rows.length ? 'Nenhum resultado.' : '🎄 Ainda não há inscritos.'}</div>`;
+  }
+  $('#list').addEventListener('click', e => {
+    const b = e.target.closest('[data-pid]'); if (!b) return;
+    const r = rows.find(x => String(x.pid) === b.dataset.pid); if (!r) return;
+    $('#askTitle').textContent = 'Remover inscrição?';
+    $('#askText').innerHTML = `Remover <b>${esc(r.nome)}</b> (ID ${esc(r.pid)}) da lista?`;
+    open('#askBox');
+    $('#askNo').onclick = () => close('#askBox');
+    $('#askYes').onclick = async () => {
+      close('#askBox');
+      try { await api.remover(pass, r.pid); await loadList(); toast('Inscrição removida'); }
+      catch (ex) { toast(esc(errMsg(ex)), 'err'); }
+    };
+  });
+  $('#btnCsv').onclick = () => {
+    const lines = [['Nome', 'ID', 'Inscrito em'], ...rows.slice().reverse().map(r => [r.nome, r.pid, fmt(r.created_at)])]
+      .map(l => l.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\r\n');
+    const url = URL.createObjectURL(new Blob(['﻿' + lines], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a'); a.href = url; a.download = 'inscritos-festa-natal-rav.csv';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') ['#loginBox', '#askBox'].forEach(close); });
+  setInterval(() => { if (pass && $('#adminBox').classList.contains('open')) loadList(); }, 15000);
+
+  /* ---------------- pisca-pisca + neve ---------------- */
+  function lights() {
+    const colors = ['#ff3b4f', '#ffd257', '#3ee08f', '#4fb3ff', '#ff8fd0'];
+    $('#lights').innerHTML = Array.from({ length: 18 }, (_, i) => {
+      const y = Math.round(Math.sin((i / 17) * Math.PI) * 14);
+      return `<i style="--c:${colors[i % colors.length]};--d:${(i % 5) * 0.3}s;--y:${y}px"></i>`;
+    }).join('');
+  }
+  function snow() {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const c = $('#snow'), ctx = c.getContext('2d');
+    let w, h, dpr, flakes;
+    const resize = () => {
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      w = c.width = innerWidth * dpr; h = c.height = innerHeight * dpr;
+      c.style.width = innerWidth + 'px'; c.style.height = innerHeight + 'px';
+      flakes = Array.from({ length: Math.min(160, Math.round(innerWidth / 9)) }, () => ({
+        x: Math.random() * w, y: Math.random() * h, r: (Math.random() * 2.2 + 0.6) * dpr,
+        s: (Math.random() * 0.7 + 0.3) * dpr, d: Math.random() * 6.28, a: Math.random() * 0.5 + 0.4,
+      }));
+    };
+    resize(); addEventListener('resize', resize);
+    (function loop() {
+      ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#fff';
+      for (const f of flakes) {
+        f.d += 0.012; f.y += f.s; f.x += Math.sin(f.d) * 0.4 * dpr;
+        if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+        ctx.globalAlpha = f.a; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+      }
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* ---------------- início ---------------- */
+  (async () => {
+    lights(); snow(); updateCountdown(); setInterval(updateCountdown, 60000);
+    const [a, reason] = await pickApi(); api = a;
+    if (api.mode === 'demo') toast('🧪 <b>Modo demonstração</b>: ' + reason, 'err', 8000);
+    const saved = store.get('rav.pass');
+    if (saved) { try { if (await api.login(saved)) pass = saved; } catch (e) {} }
+  })();
+})();
+</script>
+</body>
+</html>
